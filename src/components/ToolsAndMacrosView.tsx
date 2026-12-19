@@ -152,8 +152,8 @@ export function ToolsAndMacrosView({
   };
 
   return (
-    <div className="h-full overflow-y-auto bg-slate-50 px-4 py-7 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-5xl space-y-6">
+    <div className="h-full w-full min-w-0 flex-1 overflow-y-auto bg-slate-50 px-4 py-7 sm:px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-7xl space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-slate-900">

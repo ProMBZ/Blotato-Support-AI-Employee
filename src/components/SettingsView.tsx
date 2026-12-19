@@ -37,8 +37,8 @@ export function SettingsView({
   };
 
   return (
-    <div className="h-full overflow-y-auto bg-slate-50 px-4 py-7 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-4xl space-y-6">
+    <div className="h-full w-full min-w-0 flex-1 overflow-y-auto bg-slate-50 px-4 py-7 sm:px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-5xl space-y-6">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Settings</h1>
           <p className="mt-1 text-[13px] text-slate-500">

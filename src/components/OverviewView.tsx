@@ -89,8 +89,8 @@ export function OverviewView({
     .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
 
   return (
-    <div className="h-full overflow-y-auto bg-slate-50 px-4 pt-8 pb-24 sm:px-6 sm:pt-10 lg:px-8">
-      <div className="mx-auto max-w-5xl space-y-6">
+    <div className="h-full w-full min-w-0 flex-1 overflow-y-auto bg-slate-50 px-4 pt-8 pb-24 sm:px-6 sm:pt-10 lg:px-10">
+      <div className="mx-auto w-full max-w-7xl space-y-6">
         {/* Clean Page Header */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>

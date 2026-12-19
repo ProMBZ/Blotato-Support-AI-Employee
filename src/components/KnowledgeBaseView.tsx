@@ -51,8 +51,8 @@ export function KnowledgeBaseView({
   return (
     <div className="flex h-full min-h-0 flex-1 flex-col overflow-hidden bg-slate-50">
       {/* Search & Category Header */}
-      <div className="border-b border-slate-200 bg-white px-4 py-6 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-5xl space-y-4">
+      <div className="border-b border-slate-200 bg-white px-4 py-6 sm:px-6 lg:px-10">
+        <div className="mx-auto w-full max-w-7xl space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
@@ -104,8 +104,8 @@ export function KnowledgeBaseView({
       </div>
 
       {/* Master-Detail Content */}
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[320px_1fr]">
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6 lg:px-10">
+        <div className="mx-auto grid w-full max-w-7xl gap-6 lg:grid-cols-[340px_1fr]">
           {/* Article List */}
           <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.03)] self-start">
             {filteredArticles.length === 0 ? (
