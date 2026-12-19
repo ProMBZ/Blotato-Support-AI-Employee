@@ -54,7 +54,7 @@ export function SettingsView({
                 Gemini Model & Connection Status
               </h2>
               <p className="mt-0.5 text-xs text-slate-500">
-                All Gemini requests execute server-side using the Google AI Studio GEMINI_API_KEY secret.
+                All Gemini requests execute server-side using the <code className="font-mono">GEMINI_API_KEY</code> environment secret.
               </p>
             </div>
             <button
@@ -133,7 +133,7 @@ export function SettingsView({
               <p className="font-semibold">Connection Error Details</p>
               <p className="mt-0.5">{geminiStatus.errorMessage}</p>
               <p className="mt-2 text-red-700">
-                To configure or update your API key, open Google AI Studio <strong>Settings &gt; Secrets</strong> and set <code className="font-mono">GEMINI_API_KEY</code>. Never enter API keys into client browser fields.
+                To configure or update your API key, add <code className="font-mono">GEMINI_API_KEY</code> in Vercel <strong>Project Settings &gt; Environment Variables</strong> (and redeploy) or Google AI Studio <strong>Settings &gt; Secrets</strong>. Never enter API keys into client browser fields.
               </p>
             </div>
           )}

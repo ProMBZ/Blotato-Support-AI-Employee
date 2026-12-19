@@ -122,7 +122,22 @@ export default function App() {
       const res = await fetch(endpoint, {
         method: isTestAction ? 'POST' : 'GET',
       });
-      const data = (await res.json()) as GeminiHealthStatus;
+      const rawText = await res.text();
+      let data: GeminiHealthStatus | null = null;
+      try {
+        data = JSON.parse(rawText) as GeminiHealthStatus;
+      } catch {
+        data = null;
+      }
+      if (!data || typeof data.state !== 'string') {
+        setGeminiStatus((prev) => ({
+          ...prev,
+          state: 'error',
+          errorCode: res.status === 404 ? 'API_NOT_FOUND' : 'INVALID_RESPONSE',
+          errorMessage: `Backend endpoint returned HTTP ${res.status} without valid JSON. Make sure the /api serverless handler is deployed with GEMINI_API_KEY configured.`,
+        }));
+        return;
+      }
       setGeminiStatus(data);
     } catch (err) {
       setGeminiStatus((prev) => ({
@@ -140,8 +155,16 @@ export default function App() {
   useEffect(() => {
     void checkGeminiHealth(false);
     fetch('/api/config')
-      .then((res) => res.json())
-      .then((cfg: { model?: string; systemInstruction?: string }) => {
+      .then(async (res) => {
+        const contentType = res.headers.get('content-type') || '';
+        if (!res.ok || !contentType.includes('application/json')) return null;
+        return (await res.json()) as {
+          model?: string;
+          systemInstruction?: string;
+        };
+      })
+      .then((cfg) => {
+        if (!cfg) return;
         if (cfg.systemInstruction) setSystemInstruction(cfg.systemInstruction);
         if (cfg.model) {
           setGeminiStatus((prev) => ({ ...prev, model: cfg.model! }));

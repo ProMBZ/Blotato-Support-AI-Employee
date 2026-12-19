@@ -58,21 +58,21 @@ function classifyGeminiError(err: unknown): { message: string; code: string } {
     return {
       code: 'API_KEY_INVALID',
       message:
-        'Gemini rejected the API key or request parameters. Verify GEMINI_API_KEY in Settings > Secrets.',
+        'Gemini rejected the API key or request parameters. Verify GEMINI_API_KEY in your server environment variables (Vercel or Google AI Studio Secrets).',
     };
   }
   if (upper.includes('PERMISSION_DENIED') || upper.includes('403')) {
     return {
       code: 'PERMISSION_DENIED',
       message:
-        'Permission denied by Gemini API. Check that GEMINI_API_KEY in Settings > Secrets is valid and active.',
+        'Permission denied by Gemini API. Check that GEMINI_API_KEY in your server environment variables is valid and active.',
     };
   }
   if (upper.includes('RESOURCE_EXHAUSTED') || upper.includes('429') || upper.includes('QUOTA')) {
     return {
       code: 'RESOURCE_EXHAUSTED',
       message:
-        'Gemini API quota or rate limit was exceeded (429). Please wait briefly or check your Gemini API quota in Settings > Secrets.',
+        'Gemini API quota or rate limit was exceeded (429). Please wait briefly or check your Gemini API quota.',
     };
   }
   if (upper.includes('NOT_FOUND') || upper.includes('404')) {
@@ -99,7 +99,7 @@ export async function verifyGeminiConnection(): Promise<GeminiHealthStatus> {
       apiKeyConfigured: false,
       errorCode: 'MISSING_API_KEY',
       errorMessage:
-        'GEMINI_API_KEY is not configured on the server. Add GEMINI_API_KEY in Google AI Studio Settings > Secrets.',
+        'GEMINI_API_KEY is not configured on the server. Add GEMINI_API_KEY in Vercel Environment Variables or Google AI Studio Settings > Secrets, then redeploy.',
     };
   }
 
@@ -250,7 +250,7 @@ export async function streamSupportTurn(reqBody: ChatTurnRequest, res: Response)
   if (!ai) {
     res.status(503).json({
       error:
-        'GEMINI_API_KEY is not configured on the server. Add GEMINI_API_KEY in Google AI Studio Settings > Secrets.',
+        'GEMINI_API_KEY is not configured on the server. Add GEMINI_API_KEY in Vercel Environment Variables or Google AI Studio Settings > Secrets.',
       code: 'MISSING_API_KEY',
     });
     return;
@@ -260,7 +260,9 @@ export async function streamSupportTurn(reqBody: ChatTurnRequest, res: Response)
     'Content-Type': 'text/event-stream; charset=utf-8',
     'Cache-Control': 'no-cache, no-transform',
     Connection: 'keep-alive',
+    'X-Accel-Buffering': 'no',
   });
+  res.flushHeaders?.();
 
   const { conversationId, message, previousInteractionId, history = [], currentContext } = reqBody;
   const initialMeta = inferInitialClassification(message);
