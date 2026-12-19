@@ -1,6 +1,6 @@
 # Blotato Support AI Employee
 
-An independent, full-stack concept prototype exploring how an AI support employee could help a social-media SaaS team investigate publishing problems, diagnose workspace issues, answer product questions, and prepare support escalations.
+An independent, full-stack AI support employee prototype built specifically for **Sabrina Ramonov and the Blotato team to review my AI engineering capabilities**. It demonstrates how an AI support employee could help a social-media SaaS team investigate publishing problems, diagnose workspace issues, answer product questions, and prepare support escalations.
 
 **Live demo:** https://blotato-support.vercel.app/
 
@@ -190,10 +190,11 @@ The knowledge-base seed content links to public Blotato resources, including:
 
 These links are provided as references for this independent prototype. The bundled articles are not official Blotato support documentation.
 
-## Author
+## About the Developer
 
-**Muhammad Bin Zohaib**  
-AI Automation Engineer
+**Muhammad Bin Zohaib** is an AI Automation Engineer focused on building practical AI agents, workflow automation systems, and API-driven integrations. His work includes n8n automation, AI agent workflows, MCP integrations, tool calling, and customer-facing AI systems.
+
+This prototype was independently developed as a practical demonstration for **Sabrina Ramonov and the Blotato team** to review his engineering approach, technical execution, and ability to turn a real product-support problem into a working AI application.
 
 - [LinkedIn](https://www.linkedin.com/in/mbz1415/)
 - [GitHub](https://github.com/ProMBZ)
