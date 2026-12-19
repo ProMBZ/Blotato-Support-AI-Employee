@@ -12,6 +12,8 @@ import type {
   SupportTicket,
   TicketStatus,
 } from '../shared/types.ts';
+import { GENERATED_ASSETS } from '../utils/assets.ts';
+import { SafeImage } from './SafeImage.tsx';
 
 interface OverviewViewProps {
   tickets: SupportTicket[];
@@ -210,20 +212,17 @@ export function OverviewView({
             ))}
           </div>
 
-          <div className="border-t border-slate-100 bg-slate-50/40 px-5 py-2.5 text-[11px] text-slate-500">
-            {DEMO_ACCOUNTS.length} tracked workspaces · {DEMO_PUBLISHING_JOBS.length} recent publishing jobs ·{' '}
-            {completedSessions.length > 0 ? (
+          {completedSessions.length > 0 && (
+            <div className="border-t border-slate-100 bg-slate-50/40 px-5 py-2.5 text-xs text-slate-500">
               <button
                 type="button"
                 onClick={() => onOpenConversation(completedSessions[0].id)}
                 className="font-medium text-indigo-600 hover:underline"
               >
-                Resume latest AI session ({completedSessions.length})
+                Resume latest AI session ({completedSessions.length}) →
               </button>
-            ) : (
-              <span>No active AI sessions yet</span>
-            )}
-          </div>
+            </div>
+          )}
         </section>
 
         {/* Clean Data Table Card */}
@@ -300,8 +299,34 @@ export function OverviewView({
                             {acc.accountId}
                           </button>
                         </td>
-                        <td className="px-5 py-3.5 font-medium text-slate-900 whitespace-nowrap">
-                          {acc.displayName}
+                        <td className="px-5 py-3.5 whitespace-nowrap">
+                          <div className="flex items-center gap-2.5">
+                            {acc.accountId === 'mayalin_studio' ? (
+                              <div className="h-6 w-6 shrink-0 overflow-hidden rounded-md border border-slate-200 bg-white">
+                                <SafeImage
+                                  src={GENERATED_ASSETS.customerMayaAvatar}
+                                  alt={acc.displayName}
+                                  className="h-full w-full object-cover"
+                                  fallback={
+                                    <div className="flex h-full w-full items-center justify-center bg-indigo-50 text-[10px] font-semibold text-indigo-700">
+                                      ML
+                                    </div>
+                                  }
+                                />
+                              </div>
+                            ) : (
+                              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-indigo-50 text-[10px] font-semibold text-indigo-700">
+                                {acc.accountId === 'northstar_ops'
+                                  ? 'NS'
+                                  : acc.accountId === 'veloce_labs'
+                                    ? 'VL'
+                                    : 'SC'}
+                              </div>
+                            )}
+                            <span className="font-medium text-slate-900">
+                              {acc.displayName}
+                            </span>
+                          </div>
                         </td>
                         <td className="px-5 py-3.5 text-slate-600 whitespace-nowrap">
                           {tier?.tierName ?? acc.planLabel}

@@ -41,31 +41,31 @@ interface ToolPreset {
 const TOOL_PRESETS: ToolPreset[] = [
   {
     toolName: 'inspectDemoTierAndLimits',
-    title: 'inspectDemoTierAndLimits',
+    title: 'Tier & Limits',
     description: 'Check workspace tier, monthly post allowance, channels, webhooks, and API/MCP RPM usage.',
     defaultArgs: { accountId: 'veloce_labs' },
   },
   {
     toolName: 'getDemoPublishingJob',
-    title: 'getDemoPublishingJob',
+    title: 'Publishing Job',
     description: 'Inspect publishing job status, media validation errors, rate-limit events, and timestamps.',
     defaultArgs: { jobId: 'JOB-1046' },
   },
   {
     toolName: 'getDemoAccountOverview',
-    title: 'getDemoAccountOverview',
+    title: 'Account Overview',
     description: 'Retrieve customer workspace status and all social channel connections.',
     defaultArgs: { accountId: 'mayalin_studio' },
   },
   {
     toolName: 'inspectDemoIntegration',
-    title: 'inspectDemoIntegration',
+    title: 'Integration Health',
     description: 'Inspect OAuth scope health and token expiry state for a customer platform connection.',
     defaultArgs: { accountId: 'northstar_ops', platform: 'Instagram' },
   },
   {
     toolName: 'searchKnowledgeBase',
-    title: 'searchKnowledgeBase',
+    title: 'Knowledge Search',
     description: 'Query Blotato documentation and diagnostic troubleshooting runbooks.',
     defaultArgs: { query: 'rate limit webhook 429' },
   },
@@ -189,10 +189,10 @@ export function ToolsAndMacrosView({
                       setSelectedTool(preset.toolName);
                       setToolOutcome(null);
                     }}
-                    className={`rounded-lg border px-2.5 py-1.5 font-mono text-[11px] font-medium transition-colors whitespace-nowrap ${
+                    className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                       active
                         ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
-                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                     }`}
                   >
                     {preset.title}
